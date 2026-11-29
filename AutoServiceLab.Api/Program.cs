@@ -24,6 +24,8 @@ builder.Services.AddScoped<IWorkTypeRepository, WorkTypeEfCoreRepository>();
 builder.Services.AddScoped<IServiceOrderRepository, ServiceOrderEfCoreRepository>();
 builder.Services.AddScoped<IOrderWorkRepository, OrderWorkEfCoreRepository>();
 builder.Services.AddScoped<IOrderMechanicRepository, OrderMechanicEfCoreRepository>();
+builder.Services.AddScoped<IOrderWorkService, OrderWorkService>();
+builder.Services.AddScoped<IOrderMechanicService, OrderMechanicService>();
 
 builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<ICarService, CarService>();
