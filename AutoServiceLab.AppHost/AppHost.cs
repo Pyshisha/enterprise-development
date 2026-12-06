@@ -20,4 +20,8 @@ builder.AddProject<Projects.AutoServiceLab_Generator_Nats_Host>(
     .WithReference(nats)
     .WaitFor(nats);
 
+builder.AddContainer("nats-ui", "ghcr.io/nats-nui/nui", "latest")
+    .WithHttpEndpoint(port: 31311, targetPort: 31311, name: "ui")
+    .WaitFor(nats);
+
 builder.Build().Run();
