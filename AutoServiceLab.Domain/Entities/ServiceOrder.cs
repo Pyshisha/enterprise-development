@@ -20,7 +20,7 @@ public class ServiceOrder
     /// Дата приема автомобиля
     /// </summary>
     [Column("reception_date")]
-    public DateTime ReceptionDate { get; set; } = DateTime.Now;
+    public DateTime ReceptionDate { get; set; } = DateTime.UtcNow;
 
     /// <summary>
     /// Дата выдачи автомобиля

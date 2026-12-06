@@ -4,6 +4,8 @@
   <Project Path="AutoServiceLab.Application.Contracts/AutoServiceLab.Application.Contracts.csproj" />
   <Project Path="AutoServiceLab.Application/AutoServiceLab.Application.csproj" />
   <Project Path="AutoServiceLab.Domain/AutoServiceLab.Domain.csproj" />
+  <Project Path="AutoServiceLab.Generator.Nats.Host/AutoServiceLab.Generator.Nats.Host.csproj" />
+  <Project Path="AutoServiceLab.Generator/AutoServiceLab.Generator.csproj" Id="66424755-998e-4f5c-aae6-04098e44d599" />
   <Project Path="AutoServiceLab.Infrastructure.EfCore/AutoServiceLab.Infrastructure.EfCore.csproj" Id="e11b8b62-5e50-4760-9262-47006fac433c" />
   <Project Path="AutoServiceLab.Infrastructure.InMemory/AutoServiceLab.Infrastructure.InMemory.csproj" />
   <Project Path="AutoServiceLab.ServiceDefaults/AutoServiceLab.ServiceDefaults.csproj" />

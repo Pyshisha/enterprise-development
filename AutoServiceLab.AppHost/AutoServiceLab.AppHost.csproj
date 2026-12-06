@@ -11,10 +11,12 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.5" />
+	<PackageReference Include="Aspire.Hosting.Nats" Version="13.6.5" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\AutoServiceLab.Api\AutoServiceLab.Api.csproj" />
+    <ProjectReference Include="..\AutoServiceLab.Generator.Nats.Host\AutoServiceLab.Generator.Nats.Host.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,3 +1,5 @@
+using AutoServiceLab.Api.Options;
+using AutoServiceLab.Api.Services;
 using AutoServiceLab.Application.Contracts.Interfaces;
 using AutoServiceLab.Application.Services;
 using AutoServiceLab.Domain.Repositories;
@@ -10,6 +12,11 @@ using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+
+builder.AddNatsClient("nats");
+
+builder.Services.Configure<OrderGenerationOptions>(
+    builder.Configuration.GetSection(OrderGenerationOptions.SectionName));
 
 builder.AddNpgsqlDbContext<AutoServiceDbContext>("Postgres", configureDbContextOptions: options =>
 {
@@ -26,6 +33,9 @@ builder.Services.AddScoped<IOrderWorkRepository, OrderWorkEfCoreRepository>();
 builder.Services.AddScoped<IOrderMechanicRepository, OrderMechanicEfCoreRepository>();
 builder.Services.AddScoped<IOrderWorkService, OrderWorkService>();
 builder.Services.AddScoped<IOrderMechanicService, OrderMechanicService>();
+builder.Services.AddSingleton<OrderGenerationSubscriptionState>();
+builder.Services.AddHostedService<OrderGenerationBackgroundService>();
+builder.Services.AddHostedService<OrderGenerationRequestBackgroundService>();
 
 builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<ICarService, CarService>();

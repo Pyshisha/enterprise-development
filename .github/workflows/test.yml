@@ -6,6 +6,8 @@ on:
       - main
       - lab1
       - lab2
+      - lab3
+      - lab4
   pull_request:
     branches:
       - main
